@@ -1,0 +1,38 @@
+services:
+  - type: worker
+    name: username-hunter
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: API_ID
+        sync: false
+      - key: API_HASH
+        sync: false
+      - key: TG_SESSION_STRING
+        sync: false
+      - key: BOT_TOKEN
+        sync: false
+      - key: CHAT_ID
+        sync: false
+      - key: PREFIXES
+        sync: false
+      - key: SUFFIXES
+        sync: false
+      - key: MIN_LENGTH
+        value: "5"
+      - key: MAX_LENGTH
+        value: "10"
+      - key: CHARSET
+        value: "abcdefghijklmnopqrstuvwxyz0123456789"
+      - key: RANDOM_MODE
+        value: "true"
+      - key: MAX_CHECKS
+        value: "50000"
+      - key: CHECK_DELAY_MIN
+        value: "0.8"
+      - key: CHECK_DELAY_MAX
+        value: "2.5"
+      - key: LOG_LEVEL
+        value: "INFO"
